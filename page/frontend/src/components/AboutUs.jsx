@@ -23,7 +23,7 @@ const AboutUs = () => {
   const cy = 300; 
   const r = 220;  
   return (
-    <div className='bg-[linear-gradient(210deg,#000000,#00c6ff)] bg-[length:200%_200%] pt-20'>
+    <div className='bg-slate-50 dark:bg-neutral-950 min-h-screen pt-24 pb-16 overflow-hidden transition-colors duration-300'>
       {/* <div className=" pt-20">
         <h1 className='text-5xl p-10 '>About ULTRA</h1>
       </div> */}
@@ -31,12 +31,13 @@ const AboutUs = () => {
         {/* what we do */}
    <div className="flex justify-center items-center w-full">
       {/* Desktop: Semi-circle */}
-      <div className="hidden md:flex">
-        <svg width="600" height="350" data-aos="fade-in">
+      <div className="hidden md:flex justify-center w-full">
+        <svg width="600" height="350" data-aos="fade-in" className="overflow-visible">
           {/* Main arc */}
           <path
             d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
-            stroke="#ccc"
+            stroke="currentColor"
+            className="text-slate-300 dark:text-neutral-700 transition-colors"
             strokeWidth="2"
             fill="transparent"
           />
@@ -49,14 +50,14 @@ const AboutUs = () => {
             return (
               <g key={i}>
                 {/* Circle */}
-                <circle cx={x} cy={y} r="35" fill="white" stroke="#0ea5e9" strokeWidth="3" />
+                <circle cx={x} cy={y} r="35" fill="currentColor" className="text-white dark:text-neutral-900 stroke-amber-500 transition-colors" strokeWidth="3" />
                 <image href={item.img} x={x - 20} y={y - 20} width="40" height="40" />
 
                 {/* Text above */}
                 <foreignObject x={x - 75} y={y - 58} width="160" height="80">
                   <div className="text-center text-sm">
-                    <h3 className="font-semibold">{item.title}</h3>
-                    <p className="text-gray-500">{item.desc}</p>
+                    <h3 className="font-semibold text-slate-800 dark:text-neutral-200">{item.title}</h3>
+                    <p className="text-slate-500 dark:text-neutral-500">{item.desc}</p>
                   </div>
                 </foreignObject>
               </g>
@@ -70,85 +71,88 @@ const AboutUs = () => {
         {items.map((item, i) => (
           <div key={i} className="flex flex-col items-center relative">
             {/* Circle with icon */}
-            <div className="w-16 h-16 rounded-full border-4 border-sky-500 flex items-center justify-center bg-white">
+            <div className="w-16 h-16 rounded-full border-4 border-amber-500 flex items-center justify-center bg-white dark:bg-neutral-900 transition-colors">
               <img src={item.img} alt="" className="w-8 h-8" />
             </div>
 
             {/* Connector line */}
             {i !== items.length - 1 && (
-              <div className="w-1 h-12 bg-gray-300"></div>
+              <div className="w-1 h-12 bg-slate-300 dark:bg-neutral-700 transition-colors"></div>
             )}
 
             {/* Text */}
             <div className="mt-2 text-center px-4">
-              <h3 className="font-semibold">{item.title}</h3>
-              <p className="text-gray-500 text-sm">{item.desc}</p>
+              <h3 className="font-semibold text-slate-800 dark:text-neutral-200">{item.title}</h3>
+              <p className="text-slate-500 dark:text-neutral-500 text-sm">{item.desc}</p>
             </div>
           </div>
         ))}
       </div>
     </div>
         {/* Our Mission */}
-        <section className="flex flex-col justify-center md:flex-row  items-center md:items-start gap-10  " data-aos="fade-in-fast" >
+        <section className="flex flex-col-reverse justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto" data-aos="fade-in-fast" >
           {/* Left text */}
-          <div className="md:w-1/3 space-y-4 shadow-xl ">
-            <h2 className="text-2xl md:text-3xl font-bold text-black text-center">Our Mission</h2>
-          <p className="text-white leading-relaxed">
+          <div className="md:w-1/2 space-y-4 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
+            <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">Our Mission</h2>
+          <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
       To engineer high-performance toroidal transformers and magnetic components that deliver unmatched efficiency, reliability, and innovation to global technology partners.
             </p>
           </div>
-          <div className="md:w-1/3">
+          <div className="md:w-1/2">
             <img
               src={b_1}
               alt="Our Mission"
-              className="rounded-2xl shadow-lg md:h-[350px] md:w-[400px] sm:h[200px]"
+              className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
             />
           </div>
         </section>
-        <section className="flex flex-col justify-center md:flex-row items-center md:items-start gap-10  "  data-aos="fade-in-fast"  >
-           <div className="md:w-1/3">
+
+        <section className="flex flex-col justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto"  data-aos="fade-in-fast"  >
+           <div className="md:w-1/2">
             <img
               src={b_2}
               alt="Our Story"
-              className="rounded-2xl shadow-lg"
+              className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
             />
           </div>
           {/* Right text */}
-          <div className="md:w-1/3 space-y-4">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-800 text-center ">Percision</h2>
-            <p className="text-white leading-relaxed">
+          <div className="md:w-1/2 space-y-4 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
+            <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">Precision</h2>
+            <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
 We believe in engineering accuracy at every stage—from winding a toroidal core to final testing. Every transformer and magnetic component we produce is built with uncompromising attention to detail. Precision is not just a goal, it is the foundation of the trust our customers place in us.
             </p>
           </div>
         </section>
-           <section className="flex flex-col justify-center md:flex-row items-center md:items-start gap-10  " data-aos="fade-in-fast" >
+
+        <section className="flex flex-col-reverse justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto" data-aos="fade-in-fast" >
           {/* Left text */}
-          <div className="md:w-1/3 space-y-4 shadow-xl ">
-            <h2 className="text-2xl md:text-3xl font-bold text-black text-center ">Our Passion</h2>
-          <p className="text-white leading-relaxed">
+          <div className="md:w-1/2 space-y-4 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
+            <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">Our Passion</h2>
+          <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
 We're driven by the art and science of magnetics—every design, every material choice, every test is fueled by relentless curiosity and dedication to pushing the boundaries of what’s possible.
             </p>
           </div>
-          <div className="md:w-1/3">
+          <div className="md:w-1/2">
             <img
               src={b_3}
-              alt="Our Mission"
-              className="rounded-2xl shadow-lg md:h-[350px] md:w-[400px] sm:h[200px"
+              alt="Our Passion"
+              className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
             />
           </div>
         </section>
-         <section className="flex flex-col justify-center md:flex-row items-center md:items-start gap-10  " data-aos="fade-in-fast" >
-          {/* Left text */}
-          <div className="md:w-1/3">
+
+         <section className="flex flex-col justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto" data-aos="fade-in-fast" >
+          {/* Left Img */}
+          <div className="md:w-1/2">
             <img
               src={img}
-              alt="Our Mission"
-              className="rounded-2xl shadow-lg"
+              alt="Innovation"
+              className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
             />
           </div>
-          <div className="md:w-1/3 space-y-4 shadow-xl  ">
-            <h2 className="text-2xl md:text-3xl font-bold text-black text-center ">Our Mission</h2>
-          <p className="text-white leading-relaxed p-4">
+          <div className="md:w-1/2 space-y-4 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
+            <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">Our Commitment</h2>
+          <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
       To engineer high-performance toroidal transformers and magnetic components that deliver unmatched efficiency, reliability, and innovation to global technology partners.
             </p>
           </div>
