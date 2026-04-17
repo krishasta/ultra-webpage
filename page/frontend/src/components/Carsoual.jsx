@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
-import img1 from "../../public/images/NV_0397_Smith_social.jpg";
+import img1 from "../../public/images/New folder/slide/IMG_9910.JPG";
 import img2 from "../../public/images/img.jpg";
-import bg1 from "../../public/images/bg.jpg";
-import bg2 from "../../public/images/360_F_213650532_KWG8wWzHEofulksZeyThdCVFENjmPYKa.jpg";
-import img3 from "../../public/images/1.png"
+import img3 from "../../public/images/1.png";
+
+import videos from "../../public/images/New folder/WhatsApp Video 2026-04-14 at 3.56.46 PM (online-video-cutter.com).mp4"
 
 // import bg3 from '../../public/images/'
 export default function MyCarousel() {
@@ -15,20 +15,20 @@ export default function MyCarousel() {
     {
       name: "Precision Magnetics",
       p: "Advanced toroidal solutions engineered for industrial excellence and unmatched efficiency.",
-      img: img3,
-      video: "https://player.vimeo.com/external/434045526.sd.mp4?s=c27df37b420f188219c1186e24694435987f2b18&profile_id=139&oauth2_token_id=57447761"
+      images: [img3, img2, img1],
+      video: videos
     },
     {
       name: "Engineering Quality",
       p: "Uncompromising standards in every winding. We deliver precision-crafted magnetic components.",
-      img: img2,
-      video: "https://player.vimeo.com/external/475471612.sd.mp4?s=82c49926c4f03930b8e612984132be077977457a&profile_id=139&oauth2_token_id=57447761"
+      images: [img2, img1, img3],
+      video: videos
     },
     {
       name: "Global Innovation",
       p: "Powering technology partners worldwide with cutting-edge transformer technology and custom designs.",
-      img: img1,
-      video: "https://player.vimeo.com/external/459389133.sd.mp4?s=120092fae498c368d5f307ba8d2f1f44d82f7c00&profile_id=139&oauth2_token_id=57447761"
+      images: [img1, img3, img2],
+      video: videos
     },
   ];
   const handleSlideChange = () => {
@@ -36,7 +36,22 @@ export default function MyCarousel() {
     requestAnimationFrame(() => setAnimateText(true));
   };
   return (
-    <div className="">
+    <div className="relative w-full h-[500px] sm:h-[600px] lg:h-[700px] overflow-hidden bg-slate-50 dark:bg-neutral-950 transition-colors duration-300">
+      {/* Background Video (Constant) */}
+      <div className="absolute inset-0 z-0 overflow-hidden bg-black">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover opacity-100 dark:opacity-80 brightness-90 dark:brightness-75 transition-opacity duration-1000"
+          src={videos}
+        ></video>
+      </div>
+
+      {/* Global Overlay Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-r from-slate-50/50 dark:from-neutral-800 via-slate-50/10 dark:via-neutral-950/30 to-transparent z-0 transition-colors duration-300 pointer-events-none"></div>
+
       <Swiper
         modules={[Autoplay]}
         autoplay={{ delay: 5000, disableOnInteraction: false }}
@@ -44,37 +59,11 @@ export default function MyCarousel() {
         spaceBetween={0}
         slidesPerView={1}
         onSlideChange={handleSlideChange}
-        className="w-full h-[500px] sm:h-[600px] lg:h-[700px]"
+        className="w-full h-full relative z-10"
       >
         {slides.map((item, index) => (
           <SwiperSlide key={index}>
-            <div
-              className="relative flex flex-col lg:flex-row justify-center items-center h-full sm:gap-8 bg-slate-50 dark:bg-neutral-950 z-10 transition-colors duration-300 overflow-hidden"
-            >
-              {/* Background Video */}
-              <div className="absolute inset-0 z-0 overflow-hidden">
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover scale-110 opacity-30 dark:opacity-40 brightness-75 dark:brightness-50 transition-opacity duration-1000"
-                  src={item.video}
-                ></video>
-              </div>
-
-              {/* SVG overlay for masking/design */}
-              <svg
-                className="absolute inset-0 w-full h-full pointer-events-none"
-                xmlns="http://www.w3.org/2000/svg"
-                preserveAspectRatio="none"
-              >
-                <circle cx="115%" cy="10%" r="780" className="fill-slate-50 dark:fill-neutral-950 transition-colors duration-300" />
-              </svg>
-
-              {/* Overlay Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-50 dark:from-neutral-950 via-slate-50/70 dark:via-neutral-950/70 to-transparent z-0 transition-colors duration-300"></div>
-
+            <div className="relative flex flex-col lg:flex-row justify-center items-center h-full sm:gap-8 z-10 overflow-hidden">
               {/* Text Content */}
               <div
                 className={`relative flex flex-col items-center lg:items-start z-10 
@@ -93,17 +82,31 @@ export default function MyCarousel() {
                 </div>
               </div>
 
-              {/* Right Image */}
-              <div className="relative z-10 flex justify-center lg:pl-32 mt-12 lg:mt-0 px-6">
-                <div className="relative group">
-                  {/* Glowing Effect Background */}
-                  <div className="absolute -inset-4 bg-amber-500/20 rounded-full blur-3xl group-hover:bg-amber-500/30 transition-all duration-500"></div>
+              {/* Right Image Group */}
+              <div className="relative z-10 flex justify-center lg:justify-end xl:pl-8 mt-12 lg:mt-0 px-6 w-full lg:w-auto">
+                <div className="flex flex-row items-center gap-4 sm:gap-8 lg:gap-10">
+
+                  {/* Big Image (Original Size) */}
                   <img
-                    src={item.img}
+                    src={item.images[0]}
                     alt={item.name}
-                    className="w-[250px] h-[250px] sm:w-[320px] sm:h-[320px] lg:w-[420px] lg:h-[420px] 
-                              object-contain rounded-3xl shadow-2xl shadow-black/60 ring-1 ring-white/10 group-hover:scale-105 transition-transform duration-500 relative z-10"
+                    className="w-[200px] h-[200px] sm:w-[280px] sm:h-[280px] lg:w-[380px] lg:h-[380px] xl:w-[420px] xl:h-[420px] object-cover rounded-3xl shadow-2xl shadow-black/80 ring-2 ring-white/10 hover:scale-105 transition-transform duration-500 z-20"
                   />
+
+                  {/* Two Small Images (Reduced Size, Side-by-Side vertically) */}
+                  <div className="flex flex-col gap-4 sm:gap-6 lg:gap-8 z-20">
+                    <img
+                      src={item.images[1]}
+                      alt={item.name}
+                      className="w-[80px] h-[80px] sm:w-[120px] sm:h-[120px] lg:w-[140px] lg:h-[140px] xl:w-[160px] xl:h-[160px] object-cover rounded-2xl shadow-lg ring-2 ring-white/30 hover:scale-110 transition-transform duration-500"
+                    />
+                    <img
+                      src={item.images[2]}
+                      alt={item.name}
+                      className="w-[80px] h-[80px] sm:w-[120px] sm:h-[120px] lg:w-[140px] lg:h-[140px] xl:w-[160px] xl:h-[160px] object-cover rounded-2xl shadow-xl ring-2 ring-white/30 hover:scale-110 transition-transform duration-500"
+                    />
+                  </div>
+
                 </div>
               </div>
             </div>

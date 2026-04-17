@@ -29,8 +29,8 @@ const Home = () => {
   const brands = [
     { name: "akira", logo: akira },
     { name: "Stages Cycling", logo: "http://www.pope-pro.com/images/logo.png" },
-    { name: "Vorwerk", logo: "/public/images/1.png" },
-    { name: "Jabil", logo: "/public/images/1.png" },
+    { name: "Vorwerk", logo: "/public/images/brand/ved.png" },
+    { name: "Jabil", logo: "./public/images/brand/Logo (1).svg" },
     { name: "Dometic", logo: "/public/images/1.png" },
     { name: "Dometic", logo: "/public/images/1.png" },
   ];
@@ -66,7 +66,7 @@ const Home = () => {
                   data-aos="fade-in"
                 >
                   {/* About Text */}
-                  <div className="w-full md:w-1/2 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 flex flex-col justify-center rounded-2xl shadow-xl hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-500 min-h-[300px] scroll-mt-24"  id="about">
+                  <div className="w-full md:w-1/2 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 flex flex-col justify-center rounded-2xl shadow-xl hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-500 min-h-[300px] scroll-mt-24" id="about">
                     <h1 className="text-center md:text-left font-bold tracking-tight text-4xl bg-gradient-to-r from-amber-500 to-amber-600 bg-clip-text text-transparent mb-6">
                       About Us
                     </h1>
@@ -108,7 +108,7 @@ const Home = () => {
                   />
                 </div>
                 {/* Why Text */}
-                <div className="w-full md:w-1/2 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 flex flex-col justify-center rounded-2xl shadow-xl hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-500 min-h-[300px] scroll-mt-24"  id="why" >
+                <div className="w-full md:w-1/2 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 flex flex-col justify-center rounded-2xl shadow-xl hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-500 min-h-[300px] scroll-mt-24" id="why" >
                   <h1 className="text-center md:text-left font-bold tracking-tight text-4xl bg-gradient-to-r from-amber-500 to-amber-600 bg-clip-text text-transparent mb-6">
                     Why Ultra
                   </h1>
@@ -191,7 +191,7 @@ const Home = () => {
                     className="w-full h-full min-h-[300px] max-h-[450px] object-cover rounded-2xl shadow-xl border border-slate-200 dark:border-neutral-800"
                   />
                 </div>
-              </div>  
+              </div>
             </section>
             <section>
               <div className="mt-20 mb-20">

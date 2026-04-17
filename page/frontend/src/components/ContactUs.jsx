@@ -40,8 +40,8 @@ const Contact = () => {
   };
 
   return (
-    <div className="bg-slate-50 dark:bg-neutral-950 min-h-screen py-24 px-4 transition-colors duration-300" >
-      <h2 className="text-center font-bold tracking-tight text-4xl bg-gradient-to-r from-amber-500 to-amber-600 bg-clip-text text-transparent mb-12">Locate Us</h2>
+    <div className="relative min-h-screen py-24 px-4 transition-colors duration-300" >
+      <h1 className="page-heading mb-12">Locate Us</h1>
       <div className="flex justify-center gap-3" id='map'>
 
         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3748.172663684281!2d77.01465433378!3d11.004225359722506!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859ffc10eed07%3A0x256b211ac1da99ce!2sPOPE%20PROFESSIONAL%20ACOUSTICS%20LTD!5e1!3m2!1sen!2sin!4v1751695194410!5m2!1sen!2sin" width="100%"
@@ -59,7 +59,7 @@ const Contact = () => {
         <p className="mt-2 text-amber-600 dark:text-amber-500 font-semibold cursor-pointer hover:underline">Contact Number: 9342245655</p>
       </div>
 
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-4xl mx-auto scroll-mt-24" id="contact-form">
         <p className='text-center text-slate-600 dark:text-neutral-400 text-lg mb-8'>
           Let's get this conversation started. Tell us a bit about yourself, and we'll get in touch as soon as we can.
         </p>
