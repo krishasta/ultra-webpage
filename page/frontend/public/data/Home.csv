@@ -1,0 +1,13 @@
+Section,Key,Value,Value2,Image
+Brand,akira,,,/public/images/image.png
+Brand,Stages Cycling,,,"http://www.pope-pro.com/images/logo.png"
+Brand,Vorwerk,,,/public/images/brand/ved.png
+Brand,Jabil,,,/public/images/brand/Logo (1).svg
+Brand,Dometic,,,/public/images/1.png
+TextSection,AboutUs,About Us,"We are Ultra—specialists in designing and manufacturing precision toroidal transformers and advanced magnetic solutions that exceed current industry standards.",/public/images/IMG_9907.JPG
+TextSection,WhyUltra,Why Ultra,"Lorem ipsum dolor sit amet consectetur adipisicing elit.|Maxime, molestiae? Perferendis quia aliquam cum quas reprehenderit.|Illum nam eveniet porro consectetur dicta ex error nisi.|Ducimus deserunt eum eligendi ipsam magni natus odio.",/public/images/IMG_9897.JPG
+TextSection,Sustainability,Sustainability,"Energy efficiency is at the heart of our designs, and so is our responsibility to the planet. We actively seek materials and processes that minimize environmental impact. Our goal is to power progress without compromising the future.",/public/images/IMG_9910.JPG
+TextSection,Collaboration,Collaboration,"We see our clients not as customers but as partners in innovation. By working closely together, we create tailored magnetic solutions that precisely fit their needs. Collaboration extends to our internal culture too, where teamwork drives our best ideas forward.",/public/images/IMG_9911.JPG
+CarouselSlide,Precision Magnetics,Advanced toroidal solutions engineered for industrial excellence and unmatched efficiency.,/public/images/New folder/WhatsApp Video 2026-04-14 at 3.56.46 PM (online-video-cutter.com).mp4,"/public/images/1.png|/public/images/img.jpg|/public/images/New folder/slide/IMG_9910.JPG"
+CarouselSlide,Engineering Quality,Uncompromising standards in every winding. We deliver precision-crafted magnetic components.,/public/images/New folder/WhatsApp Video 2026-04-14 at 3.56.46 PM (online-video-cutter.com).mp4,"/public/images/img.jpg|/public/images/New folder/slide/IMG_9910.JPG|/public/images/1.png"
+CarouselSlide,Global Innovation,Powering technology partners worldwide with cutting-edge transformer technology and custom designs.,/public/images/New folder/WhatsApp Video 2026-04-14 at 3.56.46 PM (online-video-cutter.com).mp4,"/public/images/New folder/slide/IMG_9910.JPG|/public/images/1.png|/public/images/img.jpg"
