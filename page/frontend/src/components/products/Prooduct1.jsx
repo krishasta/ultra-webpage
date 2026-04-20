@@ -4,30 +4,47 @@ import { FaArrowAltCircleLeft } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import products from "../../data/product"; // ✅ shared data
+import { fetchCsvData } from "../../utils/csvLoader";
+import Loading from "../../Loading";
 
 export default function Prooduct1() {
   const { id } = useParams();
   const location = useLocation();
+  const [product, setProduct] = useState(location.state);
+  const [loading, setLoading] = useState(!location.state);
 
-  // Try state first (from NavLink)
-  let product = location.state;
-
-  // If no state, find by id
-  if (!product) {
-    product = products.find((p) => p.id === Number(id));
-  }
+  useEffect(() => {
+    const loadProduct = async () => {
+      if (!product) {
+        try {
+          const data = await fetchCsvData("Product.csv");
+          const found = data.find((p) => p.id === id);
+          if (found) {
+            setProduct({
+              ...found,
+              id: parseInt(found.id),
+              types: found.types ? JSON.parse(found.types) : [],
+              specs: found.specs ? JSON.parse(found.specs) : {}
+            });
+          }
+          setLoading(false);
+        } catch (error) {
+          console.error("Error fetching product:", error);
+          setLoading(false);
+        }
+      }
+    };
+    loadProduct();
+    AOS.init({ duration: 1000, once: true });
+  }, [id, product]);
 
   const [selectedModel, setSelectedModel] = useState(null);
 
   useEffect(() => {
-    AOS.init({ duration: 1000, once: true });
-  }, []);
-
-  // Reset selected model if product changes
-  useEffect(() => {
     setSelectedModel(null);
   }, [product?.id]);
+
+  if (loading) return <Loading />;
 
   if (!product) {
     return <h1 className="text-center mt-20 text-xl">Product not found</h1>;
@@ -78,7 +95,7 @@ export default function Prooduct1() {
 
             <div className="mt-auto">
               <HashLink smooth to="/contact#contact-form" className="inline-block w-full text-center sm:w-auto px-10 py-4 bg-amber-500 text-neutral-950 font-bold rounded-2xl hover:bg-amber-400 hover:scale-[1.02] transition-all duration-300 shadow-lg shadow-amber-500/20 active:scale-95">
-                Discuss with us <i className="fa-solid fa-arrow-right ml-2"></i>
+                Discuss with  <i className="fa-solid fa-arrow-right ml-2"></i>
               </HashLink>
             </div>
           </div>

@@ -1,15 +1,40 @@
 import { NavLink } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import products from "../data/product.js";
+import { fetchCsvData } from "../utils/csvLoader";
+import Loading from "../Loading";
 
 export default function Product() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
+    const loadProducts = async () => {
+      try {
+        const data = await fetchCsvData("Product.csv");
+        const parsedProducts = data.map(item => ({
+          ...item,
+          id: parseInt(item.id),
+          types: item.types ? JSON.parse(item.types) : [],
+          specs: item.specs ? JSON.parse(item.specs) : {}
+        }));
+        setProducts(parsedProducts);
+        setLoading(false);
+      } catch (error) {
+        console.error("Error loading products:", error);
+        setLoading(false);
+      }
+    };
+
+    loadProducts();
     AOS.init({ duration: 1000, once: true });
   }, []);
 
+  if (loading) return <Loading />;
+
   const categories = ["Transformers", "High Frequency", "Connectors"];
+
 
   return (
     <>

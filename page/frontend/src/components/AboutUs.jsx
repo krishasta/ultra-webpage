@@ -1,28 +1,54 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
-import img from "../../public/images/img.jpg"
-import des from '../../public/images/recruiting-hr-professionals-using-digital-600nw-2652402259.webp'
+import { fetchCsvData } from '../utils/csvLoader';
+import Loading from '../Loading';
 import "aos/dist/aos.css";
 import AOS from "aos";
-import { useEffect } from 'react';
-import b_1 from "../../public/images/IMG_9926.JPG"
-import b_2 from "../../public/images/IMG_9892.JPG"
-import b_3 from "../../public/images/IMG_9932.JPG"
+import { useEffect, useState } from 'react';
+
 const AboutUs = () => {
-  const items = [
-    { img: "../../public/images/", title: "Text Here", desc: "" },
-    { img: "../../public/images/", title: "Text Here", desc: "" },
-    { img: "../../public/images/", title: "Text Here", desc: "" },
-    { img: "../../public/images/", title: "Text Here", desc: "" },
-    { img: "../../public/images/", title: "Text Here", desc: "" },
-    { img: "../../public/images/", title: "Text Here", desc: "" },
-  ];
+  const [items, setItems] = useState([]);
+  const [sections, setSections] = useState({});
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
+    const loadAboutData = async () => {
+      try {
+        const data = await fetchCsvData("AboutUs.csv");
+        
+        // Parse WhatWeDo items
+        const whatWeDoList = data
+          .filter(row => row.Section === "WhatWeDo")
+          .map(row => ({ 
+            title: row.Value, 
+            desc: row.Value2, 
+            img: row.Image 
+          }));
+        setItems(whatWeDoList);
+
+        // Parse sections
+        const aboutSections = {};
+        data.filter(row => row.Section === "TextSection").forEach(row => {
+          aboutSections[row.Key] = {
+            title: row.Value,
+            desc: row.Value2,
+            img: row.Image
+          };
+        });
+        setSections(aboutSections);
+        setLoading(false);
+      } catch (error) {
+        console.error("Error loading about data:", error);
+        setLoading(false);
+      }
+    };
+    loadAboutData();
     AOS.init({ duration: 1000, once: true });
   }, []);
+
   const cx = 300;
   const cy = 300;
   const r = 220;
+  if (loading) return <Loading />;
+
   return (
     <div className='relative min-h-screen pt-24 pb-16 overflow-hidden transition-colors duration-300'>
       <div className="pt-6 mb-12">
@@ -90,101 +116,115 @@ const AboutUs = () => {
             ))}
           </div>
         </div>
+        
         {/* Our Mission */}
-        <section className="flex flex-col-reverse justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto" data-aos="fade-in-fast" >
-          {/* Left text */}
-          <div className="md:w-1/2 space-y-4 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
-            <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">Our Mission</h2>
-            <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
-              To engineer high-performance toroidal transformers and magnetic components that deliver unmatched efficiency, reliability, and innovation to global technology partners.
-            </p>
-          </div>
-          <div className="md:w-1/2">
-            <img
-              src={b_1}
-              alt="Our Mission"
-              className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
-            />
-          </div>
-        </section>
+        {sections.Mission && (
+          <section className="flex flex-col-reverse justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto" data-aos="fade-in-fast" >
+            {/* Left text */}
+            <div className="md:w-1/2 space-y-4 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
+              <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">{sections.Mission.title}</h2>
+              <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
+                {sections.Mission.desc}
+              </p>
+            </div>
+            <div className="md:w-1/2">
+              <img
+                src={sections.Mission.img}
+                alt={sections.Mission.title}
+                className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
+              />
+            </div>
+          </section>
+        )}
 
-        <section className="flex flex-col justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto" data-aos="fade-in-fast"  >
-          <div className="md:w-1/2">
-            <img
-              src={b_2}
-              alt="Our Story"
-              className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
-            />
-          </div>
-          {/* Right text */}
-          <div className="md:w-1/2 space-y-4 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
-            <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">Precision</h2>
-            <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
-              We believe in engineering accuracy at every stage—from winding a toroidal core to final testing. Every transformer and magnetic component we produce is built with uncompromising attention to detail. Precision is not just a goal, it is the foundation of the trust our customers place in us.
-            </p>
-          </div>
-        </section>
+        {/* Precision section */}
+        {sections.Precision && (
+          <section className="flex flex-col justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto" data-aos="fade-in-fast"  >
+            <div className="md:w-1/2">
+              <img
+                src={sections.Precision.img}
+                alt={sections.Precision.title}
+                className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
+              />
+            </div>
+            {/* Right text */}
+            <div className="md:w-1/2 space-y-4 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
+              <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">{sections.Precision.title}</h2>
+              <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
+                {sections.Precision.desc}
+              </p>
+            </div>
+          </section>
+        )}
 
-        <section className="flex flex-col-reverse justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto" data-aos="fade-in-fast" >
-          {/* Left text */}
-          <div className="md:w-1/2 space-y-4 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
-            <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">Our Passion</h2>
-            <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
-              We're driven by the art and science of magnetics—every design, every material choice, every test is fueled by relentless curiosity and dedication to pushing the boundaries of what’s possible.
-            </p>
-          </div>
-          <div className="md:w-1/2">
-            <img
-              src={b_3}
-              alt="Our Passion"
-              className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
-            />
-          </div>
-        </section>
+        {/* Our Passion section */}
+        {sections.Passion && (
+          <section className="flex flex-col-reverse justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto" data-aos="fade-in-fast" >
+            {/* Left text */}
+            <div className="md:w-1/2 space-y-4 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
+              <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">{sections.Passion.title}</h2>
+              <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
+                {sections.Passion.desc}
+              </p>
+            </div>
+            <div className="md:w-1/2">
+              <img
+                src={sections.Passion.img}
+                alt={sections.Passion.title}
+                className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
+              />
+            </div>
+          </section>
+        )}
 
-        <section className="flex flex-col justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto" data-aos="fade-in-fast" >
-          {/* Left Img */}
-          <div className="md:w-1/2">
-            <img
-              src={img}
-              alt="Innovation"
-              className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
-            />
-          </div>
-          <div className="md:w-1/2 space-y-4 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
-            <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">Our Commitment</h2>
-            <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
-              To engineer high-performance toroidal transformers and magnetic components that deliver unmatched efficiency, reliability, and innovation to global technology partners.
-            </p>
-          </div>
-        </section>
+        {/* Commitment section */}
+        {sections.Commitment && (
+          <section className="flex flex-col justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto" data-aos="fade-in-fast" >
+            {/* Left Img */}
+            <div className="md:w-1/2">
+              <img
+                src={sections.Commitment.img}
+                alt={sections.Commitment.title}
+                className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
+              />
+            </div>
+            <div className="md:w-1/2 space-y-4 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
+              <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">{sections.Commitment.title}</h2>
+              <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
+                {sections.Commitment.desc}
+              </p>
+            </div>
+          </section>
+        )}
 
         {/* Careers Section */}
-        <section className="flex flex-col-reverse justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto" data-aos="fade-in-fast" >
-          {/* Left text */}
-          <div className="md:w-1/2 space-y-6 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
-            <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">Careers at Ultra</h2>
-            <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
-              Join our team of passionate engineers and innovators. At Ultra, we are always looking for talented individuals who share our commitment to precision, excellence, and the relentless pursuit of technological advancement. Build your future with us.
-            </p>
-            <div className="flex justify-center md:justify-start">
-              <NavLink to="/contact" className="inline-block px-8 py-3 bg-amber-500 text-neutral-950 font-bold rounded-xl hover:bg-amber-400 hover:scale-105 transition-all duration-300 shadow-lg shadow-amber-500/20">
-                Join Our Team
-              </NavLink>
+        {sections.Careers && (
+          <section className="flex flex-col-reverse justify-center md:flex-row items-center gap-10 lg:gap-16 max-w-7xl mx-auto" data-aos="fade-in-fast" >
+            {/* Left text */}
+            <div className="md:w-1/2 space-y-6 p-8 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300">
+              <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600 text-center md:text-left">{sections.Careers.title}</h2>
+              <p className="text-slate-600 dark:text-neutral-400 leading-relaxed text-center md:text-left">
+                {sections.Careers.desc}
+              </p>
+              <div className="flex justify-center md:justify-start">
+                <a href="/contact" className="inline-block px-8 py-3 bg-amber-500 text-neutral-950 font-bold rounded-xl hover:bg-amber-400 hover:scale-105 transition-all duration-300 shadow-lg shadow-amber-500/20">
+                  Join Our Team
+                </a>
+              </div>
             </div>
-          </div>
-          <div className="md:w-1/2">
-            <img
-              src={des}
-              alt="Careers at Ultra"
-              className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
-            />
-          </div>
-        </section>
+            <div className="md:w-1/2">
+              <img
+                src={sections.Careers.img}
+                alt={sections.Careers.title}
+                className="rounded-2xl shadow-xl w-full h-[250px] md:h-[350px] object-cover border border-slate-200 dark:border-neutral-800"
+              />
+            </div>
+          </section>
+        )}
       </div>
 
     </div>
   )
 }
 
-export default AboutUs
+export default AboutUs;

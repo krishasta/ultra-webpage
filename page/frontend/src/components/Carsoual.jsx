@@ -2,39 +2,20 @@ import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
-import img1 from "../../public/images/New folder/slide/IMG_9910.JPG";
-import img2 from "../../public/images/img.jpg";
-import img3 from "../../public/images/1.png";
 
-import videos from "../../public/images/New folder/WhatsApp Video 2026-04-14 at 3.56.46 PM (online-video-cutter.com).mp4"
-
-// import bg3 from '../../public/images/'
-export default function MyCarousel() {
+export default function MyCarousel({ slides = [] }) {
   const [animateText, setAnimateText] = useState(true);
-  const slides = [
-    {
-      name: "Precision Magnetics",
-      p: "Advanced toroidal solutions engineered for industrial excellence and unmatched efficiency.",
-      images: [img3, img2, img1],
-      video: videos
-    },
-    {
-      name: "Engineering Quality",
-      p: "Uncompromising standards in every winding. We deliver precision-crafted magnetic components.",
-      images: [img2, img1, img3],
-      video: videos
-    },
-    {
-      name: "Global Innovation",
-      p: "Powering technology partners worldwide with cutting-edge transformer technology and custom designs.",
-      images: [img1, img3, img2],
-      video: videos
-    },
-  ];
+
   const handleSlideChange = () => {
     setAnimateText(false);
     requestAnimationFrame(() => setAnimateText(true));
   };
+
+  if (!slides || slides.length === 0) return null;
+
+  // Use the video from the first slide or a default if needed
+  const videoSrc = slides[0]?.video;
+
   return (
     <div className="relative w-full h-[500px] sm:h-[600px] lg:h-[700px] overflow-hidden bg-slate-50 dark:bg-neutral-950 transition-colors duration-300">
       {/* Background Video (Constant) */}
@@ -45,7 +26,7 @@ export default function MyCarousel() {
           muted
           playsInline
           className="w-full h-full object-cover opacity-100 dark:opacity-80 brightness-90 dark:brightness-75 transition-opacity duration-1000"
-          src={videos}
+          src={videoSrc}
         ></video>
       </div>
 

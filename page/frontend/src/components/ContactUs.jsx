@@ -1,17 +1,34 @@
-
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCircleUser } from '@fortawesome/free-solid-svg-icons';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import axios from "axios";
+import { fetchCsvData } from '../utils/csvLoader';
+
 const Contact = () => {
+  const [contactInfo, setContactInfo] = useState({});
   const [status, setStatus] = useState("")
   const [items, setItems] = useState({
     name: "",
     email: "",
     mes: "",
     last: "",
-    phone: ""
+    number: ""
   })
+
+  useEffect(() => {
+    const loadContactData = async () => {
+      try {
+        const data = await fetchCsvData("ContactUs.csv");
+        const info = {};
+        data.forEach(row => {
+          info[row.Key] = row.Value;
+        });
+        setContactInfo(info);
+      } catch (error) {
+        console.error("Error loading contact data:", error);
+      }
+    };
+    loadContactData();
+  }, []);
+
 
   const { name, email, mes, last, number } = items
 
@@ -44,7 +61,7 @@ const Contact = () => {
       <h1 className="page-heading mb-12">Locate Us</h1>
       <div className="flex justify-center gap-3" id='map'>
 
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3748.172663684281!2d77.01465433378!3d11.004225359722506!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859ffc10eed07%3A0x256b211ac1da99ce!2sPOPE%20PROFESSIONAL%20ACOUSTICS%20LTD!5e1!3m2!1sen!2sin!4v1751695194410!5m2!1sen!2sin" width="100%"
+        <iframe src={contactInfo.Map_Embed_URL} width="100%"
           height="450"
           style={{ border: 0 }}
           allowFullScreen=""
@@ -53,10 +70,10 @@ const Contact = () => {
           className="rounded-lg w-full max-w-4xl"></iframe>
       </div>
       <div className="max-w-2xl mx-auto p-8 mt-12 bg-white dark:bg-neutral-900/40 backdrop-blur-lg border border-slate-200 dark:border-neutral-700/50 rounded-2xl shadow-xl transition-all duration-300 text-slate-600 dark:text-neutral-400 leading-relaxed text-center mb-16">
-        <h2 className='text-2xl font-bold text-slate-800 dark:text-neutral-200 mb-4'>Address</h2>
-        <p>No. 89, Rajiv Gandhi Nagar, Phase-1, 80 Feet Road, B.R. Layout, Sowri Palayam, Coimbatore</p>
-        <p>Tamil Nadu - 641028</p>
-        <p className="mt-2 text-amber-600 dark:text-amber-500 font-semibold cursor-pointer hover:underline">Contact Number: 9342245655</p>
+        <h2 className='text-2xl font-bold text-slate-800 dark:text-neutral-200 mb-4'>{contactInfo.Address_Title || 'Address'}</h2>
+        <p>{contactInfo.Address_Line1}</p>
+        <p>{contactInfo.Address_Line2}</p>
+        <p className="mt-2 text-amber-600 dark:text-amber-500 font-semibold cursor-pointer hover:underline">Contact Number: {contactInfo.Phone}</p>
       </div>
 
       <div className="max-w-4xl mx-auto scroll-mt-24" id="contact-form">
