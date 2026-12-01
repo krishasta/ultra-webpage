@@ -55,12 +55,12 @@ const AboutUs = () => {
         <h1 className='page-heading'>About Ultra</h1>
       </div>
       <div className="w-full px-6 md:px-20  space-y-24">
-        {/* what we do */}
+        {/* what we do
         <div className="flex justify-center items-center w-full">
-          {/* Desktop: Semi-circle */}
+          // Desktop: Semi-circle
           <div className="hidden md:flex justify-center w-full">
             <svg width="600" height="350" data-aos="fade-in" className="overflow-visible">
-              {/* Main arc */}
+              // Main arc
               <path
                 d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
                 stroke="currentColor"
@@ -76,11 +76,11 @@ const AboutUs = () => {
 
                 return (
                   <g key={i}>
-                    {/* Circle */}
+                    // Circle
                     <circle cx={x} cy={y} r="35" fill="currentColor" className="text-white dark:text-neutral-900 stroke-amber-500 transition-colors" strokeWidth="3" />
                     <image href={item.img} x={x - 20} y={y - 20} width="40" height="40" />
 
-                    {/* Text above */}
+                    // Text above
                     <foreignObject x={x - 75} y={y - 58} width="160" height="80">
                       <div className="text-center text-sm">
                         <h3 className="font-semibold text-slate-800 dark:text-neutral-200">{item.title}</h3>
@@ -93,21 +93,21 @@ const AboutUs = () => {
             </svg>
           </div>
 
-          {/* Mobile: Vertical timeline */}
+          // Mobile: Vertical timeline
           <div className="flex flex-col items-center gap-8 md:hidden mt-6 ">
             {items.map((item, i) => (
               <div key={i} className="flex flex-col items-center relative">
-                {/* Circle with icon */}
+                // Circle with icon
                 <div className="w-16 h-16 rounded-full border-4 border-amber-500 flex items-center justify-center bg-white dark:bg-neutral-900 transition-colors">
                   <img src={item.img} alt="" className="w-8 h-8" />
                 </div>
 
-                {/* Connector line */}
+                // Connector line
                 {i !== items.length - 1 && (
                   <div className="w-1 h-12 bg-slate-300 dark:bg-neutral-700 transition-colors"></div>
                 )}
 
-                {/* Text */}
+                // Text
                 <div className="mt-2 text-center px-4">
                   <h3 className="font-semibold text-slate-800 dark:text-neutral-200">{item.title}</h3>
                   <p className="text-slate-500 dark:text-neutral-500 text-sm">{item.desc}</p>
@@ -116,6 +116,7 @@ const AboutUs = () => {
             ))}
           </div>
         </div>
+        */}
         
         {/* Our Mission */}
         {sections.Mission && (

@@ -71,7 +71,7 @@ export default function MyCarousel({ slides = [] }) {
                   <img
                     src={item.images[0]}
                     alt={item.name}
-                    className="w-[200px] h-[200px] sm:w-[280px] sm:h-[280px] lg:w-[380px] lg:h-[380px] xl:w-[420px] xl:h-[420px] object-cover rounded-3xl shadow-2xl shadow-black/80 ring-2 ring-white/10 hover:scale-105 transition-transform duration-500 z-20"
+                    className="w-[200px] h-[200px] sm:w-[280px] sm:h-[280px] lg:w-[380px] lg:h-[380px] xl:w-[420px] xl:h-[420px] object-cover bg-neutral-900/40 backdrop-blur-md rounded-3xl shadow-2xl shadow-black/80 ring-2 ring-white/10 hover:scale-105 transition-transform duration-500 z-20"
                   />
 
                   {/* Two Small Images (Reduced Size, Side-by-Side vertically) */}
@@ -79,12 +79,12 @@ export default function MyCarousel({ slides = [] }) {
                     <img
                       src={item.images[1]}
                       alt={item.name}
-                      className="w-[80px] h-[80px] sm:w-[120px] sm:h-[120px] lg:w-[140px] lg:h-[140px] xl:w-[160px] xl:h-[160px] object-cover rounded-2xl shadow-lg ring-2 ring-white/30 hover:scale-110 transition-transform duration-500"
+                      className="w-[80px] h-[80px] sm:w-[120px] sm:h-[120px] lg:w-[140px] lg:h-[140px] xl:w-[160px] xl:h-[160px] object-cover bg-neutral-900/40 backdrop-blur-md rounded-2xl shadow-lg ring-2 ring-white/30 hover:scale-110 transition-transform duration-500"
                     />
                     <img
                       src={item.images[2]}
                       alt={item.name}
-                      className="w-[80px] h-[80px] sm:w-[120px] sm:h-[120px] lg:w-[140px] lg:h-[140px] xl:w-[160px] xl:h-[160px] object-cover rounded-2xl shadow-xl ring-2 ring-white/30 hover:scale-110 transition-transform duration-500"
+                      className="w-[80px] h-[80px] sm:w-[120px] sm:h-[120px] lg:w-[140px] lg:h-[140px] xl:w-[160px] xl:h-[160px] object-cover bg-neutral-900/40 backdrop-blur-md rounded-2xl shadow-xl ring-2 ring-white/30 hover:scale-110 transition-transform duration-500"
                     />
                   </div>
 

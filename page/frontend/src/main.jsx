@@ -8,11 +8,9 @@ import { ThemeProvider } from './context/ThemeContext.jsx'
 createRoot(document.getElementById('root')).render(
 
     <ThemeProvider>
-    <contextuserProvider>
     <RouterProvider router={Router}>
         <App />
     </RouterProvider>
-    </contextuserProvider>
     </ThemeProvider>
   
 )

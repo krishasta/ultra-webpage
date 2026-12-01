@@ -165,11 +165,11 @@ const Home = () => {
                   className="px-4"
                 >
                   {brands.map((brand, index) => (
-                    <SwiperSlide key={index} className="flex justify-center">
+                    <SwiperSlide key={index} className="flex justify-center items-center">
                       <img
                         src={brand.logo}
                         alt={brand.name}
-                        className="h-20 w-auto transition duration-300"
+                        className="h-16 md:h-20 w-auto object-contain transition duration-300"
                       />
                     </SwiperSlide>
                   ))}

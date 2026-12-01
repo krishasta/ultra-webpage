@@ -14,7 +14,6 @@ const App = () => {
   }, []);
 
   const isHome = location.pathname === "/";
-
   return (
     <>
       {loading ? (<Loading />) :

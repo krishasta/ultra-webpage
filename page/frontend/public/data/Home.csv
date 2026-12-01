@@ -1,13 +1,13 @@
 Section,Key,Value,Value2,Image
-Brand,akira,,,/images/image.png
-Brand,Stages Cycling,,,"http://www.pope-pro.com/images/logo.png"
-Brand,Vorwerk,,,/images/brand/ved.png
-Brand,Jabil,,,/images/brand/Logo (1).svg
-Brand,Dometic,,,/images/1.png
+Brand,Brand,,,/images/brand/641af94cb831c70001559862.png
+Brand,Jabil,,,/images/brand/Logo.svg
+Brand,ZF,,,/images/brand/ZF_logo_STD_Blue_3C.svg
+Brand,Vaarii,,,/images/brand/vaarii_logo.jpg
+Brand,Ved,,,/images/brand/ved.png
 TextSection,AboutUs,About Us,"We are Ultra—specialists in designing and manufacturing precision toroidal transformers and advanced magnetic solutions that exceed current industry standards.",/images/IMG_9907.JPG
 TextSection,WhyUltra,Why Ultra,"Lorem ipsum dolor sit amet consectetur adipisicing elit.|Maxime, molestiae? Perferendis quia aliquam cum quas reprehenderit.|Illum nam eveniet porro consectetur dicta ex error nisi.|Ducimus deserunt eum eligendi ipsam magni natus odio.",/images/IMG_9897.JPG
 TextSection,Sustainability,Sustainability,"Energy efficiency is at the heart of our designs, and so is our responsibility to the planet. We actively seek materials and processes that minimize environmental impact. Our goal is to power progress without compromising the future.",/images/IMG_9910.JPG
 TextSection,Collaboration,Collaboration,"We see our clients not as customers but as partners in innovation. By working closely together, we create tailored magnetic solutions that precisely fit their needs. Collaboration extends to our internal culture too, where teamwork drives our best ideas forward.",/images/IMG_9911.JPG
-CarouselSlide,Precision Magnetics,Advanced toroidal solutions engineered for industrial excellence and unmatched efficiency.,/images/New folder/WhatsApp Video 2026-04-14 at 3.56.46 PM (online-video-cutter.com).mp4,"/images/1.png|/images/img.jpg|/images/New folder/slide/IMG_9910.JPG"
-CarouselSlide,Engineering Quality,Uncompromising standards in every winding. We deliver precision-crafted magnetic components.,/images/New folder/WhatsApp Video 2026-04-14 at 3.56.46 PM (online-video-cutter.com).mp4,"/images/img.jpg|/images/New folder/slide/IMG_9910.JPG|/images/1.png"
-CarouselSlide,Global Innovation,Powering technology partners worldwide with cutting-edge transformer technology and custom designs.,/images/New folder/WhatsApp Video 2026-04-14 at 3.56.46 PM (online-video-cutter.com).mp4,"/images/New folder/slide/IMG_9910.JPG|/images/1.png|/images/img.jpg"
+CarouselSlide,Precision Magnetics,Advanced toroidal solutions engineered for industrial excellence and unmatched efficiency.,/images/New folder/WhatsApp Video 2026-04-14 at 3.56.46 PM (online-video-cutter.com).mp4,"/images/New folder/IS TRA.png|/images/img.jpg|/images/New folder/slide/IMG_9910.JPG"
+CarouselSlide,Engineering Quality,Uncompromising standards in every winding. We deliver precision-crafted magnetic components.,/images/New folder/WhatsApp Video 2026-04-14 at 3.56.46 PM (online-video-cutter.com).mp4,"/images/img.jpg|/images/New folder/slide/IMG_9910.JPG|/images/New folder/7200 TRA.png"
+CarouselSlide,Global Innovation,Powering technology partners worldwide with cutting-edge transformer technology and custom designs.,/images/New folder/WhatsApp Video 2026-04-14 at 3.56.46 PM (online-video-cutter.com).mp4,"/images/New folder/slide/IMG_9910.JPG|/images/New folder/SD TRA.png|/images/img.jpg"
