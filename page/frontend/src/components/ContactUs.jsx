@@ -82,7 +82,20 @@ const Contact = () => {
         <h2 className='text-2xl font-bold text-slate-800 dark:text-neutral-200 mb-4'>{contactInfo.Address_Title || 'Address'}</h2>
         <p>{contactInfo.Address_Line1}</p>
         <p>{contactInfo.Address_Line2}</p>
-        <p className="mt-2 text-amber-600 dark:text-amber-500 font-semibold cursor-pointer hover:underline">Contact Number: {contactInfo.Phone}</p>
+        <p className="mt-2 text-amber-600 dark:text-amber-500 font-semibold">
+          Contact Number:{" "}
+          <a href={`tel:+91${contactInfo.Phone}`} className="hover:underline">
+            {contactInfo.Phone}
+          </a>
+        </p>
+        {contactInfo.Email && (
+          <p className="mt-1 text-amber-600 dark:text-amber-500 font-semibold">
+            Email:{" "}
+            <a href={`mailto:${contactInfo.Email}`} className="hover:underline">
+              {contactInfo.Email}
+            </a>
+          </p>
+        )}
       </div>
       <div className="max-w-4xl mx-auto scroll-mt-24" id="contact-form">
         <p className='text-center text-slate-600 dark:text-neutral-400 text-lg mb-8'>

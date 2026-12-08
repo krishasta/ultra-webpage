@@ -45,7 +45,7 @@ const App = () => {
 
           {/* Floating WhatsApp Button */}
           <a
-            href="https://wa.me/919360515989"
+            href="https://wa.me/919342245655"
             target="_blank"
             rel="noopener noreferrer"
             className="fixed bottom-20 right-6 z-50 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg hover:scale-110 hover:shadow-xl hover:bg-[#20ba59] transition-all duration-300 pointer-events-auto"

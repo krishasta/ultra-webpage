@@ -41,13 +41,13 @@ const Footer = () => {
               <i className="fa-solid fa-business-time text-amber-500 w-5 text-center"></i>
               Mon - Sat: 9am - 6pm
             </li>
-            <li className="flex items-center justify-center sm:justify-start gap-3 text-sm hover:text-neutral-100 transition-colors">
+            <li className="flex items-center justify-center sm:justify-start gap-3 text-sm hover:text-amber-500 transition-colors">
               <i className="fa-solid fa-phone text-amber-500 w-5 text-center"></i>
-              +91 3662 6266
+              <a href="tel:+919342245655">+91 9342245655</a>
             </li>
-            <li className="flex items-center justify-center sm:justify-start gap-3 text-sm hover:text-neutral-100 transition-colors">
+            <li className="flex items-center justify-center sm:justify-start gap-3 text-sm hover:text-amber-500 transition-colors">
               <i className="fa-solid fa-envelope text-amber-500 w-5 text-center"></i>
-              info@company.com
+              <a href="mailto:ashok@ultra-power.in">ashok@ultra-power.in</a>
             </li>
           </ul>
         </div>
